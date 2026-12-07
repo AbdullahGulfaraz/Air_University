@@ -27,3 +27,8 @@ print("K = 1:", pred1)
 print("K = 3:", pred3)
 # Results differ because K=1 checks only the single nearest neighbor (speed=8, Beginner),
 # while K=3 takes a majority vote among the 3 closest neighbors (one Beginner and two Advanced).
+
+knn5 = KNeighborsClassifier(n_neighbors=5)
+knn5.fit(X, y)
+pred5 = knn5.predict(new_player)[0]
+print("K = 5:", pred5)
