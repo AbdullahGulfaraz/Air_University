@@ -1,0 +1,21 @@
+# Generated model files & folders
+model/
+*.joblib
+*.pkl
+*.h5
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
