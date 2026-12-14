@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Result Predictor</title>
+</head>
+<body>
+    <h1>Student Result Predictor</h1>
+    <form method="POST">
+        <label>Study hours (0-10):
+            <input type="number" name="hours" min="0" max="10"
+                   step="any" required>
+        </label><br><br>
+        <label>Attendance (0-100%):
+            <input type="number" name="attendance" min="0"
+                   max="100" step="any" required>
+        </label><br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <h2>Predicted Result: {{ result }}</h2>
+    {% endif %}
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+</body>
+</html>
