@@ -4,7 +4,7 @@ import pandas as pd
 import joblib
 
 app = Flask(__name__)
-model = joblib.load("D:/codes/AI_Lab_VB_Fall_26/Week_12/model/model.joblib")
+model = joblib.load("C:/Users/HH Traders/Desktop/FSD Lab/air_university/semester_5/AI_lab/lab12/model/model.joblib")
 
 @app.route("/", methods=["GET", "POST"])
 def home():
