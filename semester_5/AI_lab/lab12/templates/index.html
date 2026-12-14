@@ -2,27 +2,85 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Result Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Student Result Predictor</h1>
-    <form method="POST">
-        <label>Study hours (0-10):
-            <input type="number" name="hours" min="0" max="10"
-                   step="any" required>
-        </label><br><br>
-        <label>Attendance (0-100%):
-            <input type="number" name="attendance" min="0"
-                   max="100" step="any" required>
-        </label><br><br>
-        <button type="submit">Predict</button>
-    </form>
 
-    {% if result %}
-        <h2>Predicted Result: {{ result }}</h2>
-    {% endif %}
-    {% if error %}
-        <p>{{ error }}</p>
-    {% endif %}
+    <div class="container">
+        <div class="header">
+            <div class="icon-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <h1>Student Result Predictor</h1>
+            <p>Enter academic metrics below to estimate performance</p>
+        </div>
+
+        <form id="predictor-form" method="POST">
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="hours">Daily Study Hours</label>
+                    <span class="hint">Range: 0 – 10</span>
+                </div>
+                <div class="input-wrapper">
+                    <input 
+                        type="number" 
+                        id="hours" 
+                        name="hours" 
+                        min="0" 
+                        max="10" 
+                        step="any" 
+                        placeholder="e.g. 5.5" 
+                        value="{{ request.form.hours or '' }}" 
+                        required>
+                    <span class="unit-tag">hrs</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="attendance">Class Attendance</label>
+                    <span class="hint">Range: 0 – 100</span>
+                </div>
+                <div class="input-wrapper">
+                    <input 
+                        type="number" 
+                        id="attendance" 
+                        name="attendance" 
+                        min="0" 
+                        max="100" 
+                        step="any" 
+                        placeholder="e.g. 85" 
+                        value="{{ request.form.attendance or '' }}" 
+                        required>
+                    <span class="unit-tag">%</span>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn">Predict Result</button>
+        </form>
+
+        {% if result %}
+            <div class="alert alert-success" id="result-banner">
+                <div class="alert-label">Predicted Outcome</div>
+                <h2>{{ result }}</h2>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert alert-error" id="error-banner">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
