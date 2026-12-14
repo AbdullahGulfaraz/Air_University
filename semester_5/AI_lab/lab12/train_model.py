@@ -1,50 +1,51 @@
-# Part 1: Train and evaluate a Decision Tree Classifier.
 import os
-import pandas as pd
 import joblib
+import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier, export_text
-from sklearn.metrics import accuracy_score
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
 
-# Fictional student records for classroom practice.
+# 1. Load the expanded dataset
 df = pd.DataFrame({
-    "hours": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 5, 6, 7, 8],
-    "attendance": [50, 80, 65, 90, 75, 60, 85, 65,
-                   95, 80, 95, 55, 60, 90, 75, 95],
-    "result": ["Fail", "Fail", "Fail", "Fail", "Pass", "Fail",
-               "Pass", "Fail", "Pass", "Pass", "Fail", "Fail",
-               "Fail", "Pass", "Pass", "Pass"]
+    "sweetness": [2, 3, 3, 4, 4, 5, 3, 4, 6, 7, 7, 8,
+                  8, 9, 6, 7, 5, 6, 7, 8, 8, 9, 7, 6],
+    "sourness":  [9, 8, 7, 8, 7, 6, 9, 6, 3, 2, 3, 2,
+                  1, 1, 4, 3, 4, 3, 2, 3, 2, 1, 4, 2],
+    "weight_g":  [85, 90, 100, 110, 95, 105, 115, 120,
+                  140, 150, 155, 160, 170, 180, 135, 145,
+                  170, 190, 200, 210, 220, 230, 195, 185],
+    "fruit":     ["Lemon"] * 8 + ["Orange"] * 8 + ["Apple"] * 8
 })
 
-# Select the input features and target class.
-X = df[["hours", "attendance"]]
-y = df["result"]
+# 2. Separate features and target
+X = df[["sweetness", "sourness", "weight_g"]]
+y = df["fruit"]
 
-# Split into 75% training data and 25% testing data.
+# 3. Split dataset (test_size=0.25, random_state=42, stratify=y)
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.25, random_state=42, stratify=y
 )
-print("Training:", X_train.shape)
-print("Testing:", X_test.shape)
 
-# Train the tree using only the training set.
+# 4. Train Decision Tree Classifier
 model = DecisionTreeClassifier(max_depth=3, random_state=42)
 model.fit(X_train, y_train)
 
-# Test the model on unseen records.
+# 5. Evaluate model
 y_pred = model.predict(X_test)
-print("Actual:", y_test.tolist())
-print("Predicted:", y_pred.tolist())
-print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f}%")
+accuracy_pct = accuracy_score(y_test, y_pred) * 100
 
-# Display the learned decision rules.
-print(export_text(model, feature_names=["hours", "attendance"]))
+labels_order = ["Apple", "Lemon", "Orange"]
+cm = confusion_matrix(y_test, y_pred, labels=labels_order)
 
-# Try one new student before building the web application.
-student = pd.DataFrame({"hours": [7], "attendance": [80]})
-print("New student:", model.predict(student)[0])
+print(f"Test Accuracy: {accuracy_pct:.2f}%")
+print("\nConfusion Matrix (Order: Apple, Lemon, Orange):")
+print(pd.DataFrame(cm, index=labels_order, columns=labels_order))
 
-# Create the model folder and save the trained classifier.
+# 6. Create model folder if needed and save artifact dictionary
 os.makedirs("model", exist_ok=True)
-joblib.dump(model, "D:/codes/AI_Lab_VB_Fall_26/Week_12/model/model.joblib")
-print("Model saved as model/model.joblib")
+artifact = {
+    "model": model,
+    "accuracy": round(accuracy_pct, 2)
+}
+joblib.dump(artifact, os.path.join("model", "model.joblib"))
+print("\nSaved model and accuracy to model/model.joblib")
